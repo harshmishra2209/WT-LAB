@@ -1,0 +1,34 @@
+.video-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  overflow: hidden;
+}
+
+.video-bg video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vvv {
+  color: white;
+}
+
+.profile-glass {
+  padding: 12px;
+  width: 200px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.profile-img-glass {
+  width: 200px;
+  border-radius: 14px;
+}
+

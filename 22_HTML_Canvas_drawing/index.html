@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Canvas Drawing</title>
+  <style>
+    body {
+      margin: 0;
+      text-align: center;
+      font-family: Arial;
+    }
+
+    canvas {
+      border: 3px solid black;
+      width: 90%;
+      height: 70vh;
+    }
+
+    button {
+      margin: 10px;
+      padding: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h2>Canvas Drawing (Line / Rectangle)</h2>
+
+<button onclick="mode='line'">Line</button>
+<button onclick="mode='rect'">Rectangle</button>
+
+<br>
+
+<canvas id="canvas"></canvas>
+
+
+
+<script>
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+let mode = "line";
+let points = [];
+
+// Make canvas responsive
+function resizeCanvas() {
+  canvas.width = canvas.offsetWidth;
+  canvas.height = canvas.offsetHeight;
+}
+window.onload = resizeCanvas;
+window.onresize = resizeCanvas;
+
+// Mouse click event
+canvas.addEventListener("click", function(e) 
+{
+  const rect = canvas.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+  const y = e.clientY - rect.top;
+
+  points.push({x, y});
+
+  // When 2 points are selected → draw
+  if (points.length === 2) 
+  {
+    drawShape(points[0], points[1]);
+    points = [];
+  }
+});
+
+// Draw shapes
+function drawShape(p1, p2) 
+{
+  if (mode === "line") {
+    ctx.beginPath();
+    ctx.moveTo(p1.x, p1.y);
+    ctx.lineTo(p2.x, p2.y);
+    ctx.stroke();
+  }
+
+  if (mode === "rect") 
+  {
+    let width = p2.x - p1.x;
+    let height = p2.y - p1.y;
+    ctx.strokeRect(p1.x, p1.y, width, height);
+  }
+}
+</script>
+
+</body>
+</html>

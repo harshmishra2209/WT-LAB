@@ -1,0 +1,82 @@
+.projects-header {
+  padding: 80px 0 40px;
+  text-align: center;
+}
+
+.projects-header h1 {
+  font-size: 48px;
+  font-weight: 700;
+  color: #9b60d6bc;
+}
+
+.projects-header p {
+  max-width: 700px;
+  margin: 20px auto 0;
+  font-size: 18px;
+  color: #666;
+}
+
+/* Project Cards (Light UI) */
+
+.project-card {
+  background: white;
+  border-radius: 16px;
+  padding: 25px;
+  height: 100%;
+  transition: 0.3s ease;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+}
+
+.project-title {
+  font-size: 22px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.project-card p {
+  color: #555;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Tech badges */
+
+.tech-badge {
+  background: #eef2ff;
+  color: #4a63ff;
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 20px;
+  margin-right: 6px;
+  margin-top: 6px;
+  display: inline-block;
+}
+
+/* Buttons */
+
+.project-btn {
+  margin-top: 15px;
+  border-radius: 8px;
+  font-size: 14px;
+  border: 1px solid #4a63ff;
+  color: #4a63ff;
+  transition: 0.2s ease;
+}
+
+.project-btn:hover {
+  background: #4a63ff;
+  color: white;
+}
+
+.project-title
+{
+  color: #31851ad3;
+  font-size: 28px;
+  font-weight: 600;
+}
+

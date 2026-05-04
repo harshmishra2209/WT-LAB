@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Theme Switcher</title>
+
+  <!-- jQuery CDN -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <style>
+    body 
+    {
+      font-family: Arial;
+      text-align: center;
+      transition: all 0.3s ease;
+      padding: 20px;
+    }
+
+    input, button, select 
+    {
+      margin: 10px;
+      padding: 10px;
+    }
+
+    /* Default */
+    .default {
+      background: white;
+      color: black;
+    }
+
+    /* Dark Theme */
+    .dark {
+      background: #222;
+      color: white;
+    }
+
+    .dark input, .dark select, .dark button {
+      background: #444;
+      color: white;
+      border: 1px solid #aaa;
+    }
+
+    /* Blue Theme */
+    .blue {
+      background: #e3f2fd;
+      color: #0d47a1;
+    }
+
+    .blue input, .blue select, .blue button {
+      background: #bbdefb;
+      color: #0d47a1;
+      border: 1px solid #0d47a1;
+    }
+  </style>
+</head>
+
+<body class="default">
+
+<h2>Apply Style to Entire Page</h2>
+
+<!-- Controls -->
+<input type="text" placeholder="Enter name">
+<select>
+  <option>Option 1</option>
+  <option>Option 2</option>
+</select>
+<br>
+
+<!-- Buttons to change style -->
+<button id="btnDefault">Default</button>
+<button id="btnDark">Dark</button>
+<button id="btnBlue">Blue</button>
+
+<script>
+$(document).ready(function()
+{
+
+  $("#btnDefault").click(function(){
+    $("body").removeClass().addClass("default");
+  });
+
+  $("#btnDark").click(function(){
+    $("body").removeClass().addClass("dark");
+  });
+
+  $("#btnBlue").click(function(){
+    $("body").removeClass().addClass("blue");
+  });
+
+});
+</script>
+
+</body>
+</html>

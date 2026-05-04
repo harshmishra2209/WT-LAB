@@ -1,0 +1,297 @@
+/* ================= GLOBAL RESET ================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ================= BASE LAYOUT ================= */
+
+body {
+  background: #f5f7fb;
+}
+
+/*
+  NOTE:
+  main is a FLEX layout ONLY for the HOME page (two-column hero).
+  Other pages override behavior safely later.
+*/
+main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 120px;
+}
+
+/* ================= NAVBAR ================= */
+
+/* ================= NAVBAR FIX ================= */
+
+.container_nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;   /* title left, nav right */
+  background: white;
+  padding: 15px 60px;
+  border-bottom: 1px solid #e6e6e6;
+}
+
+/* Nav links container */
+#navbar {
+  display: flex;
+  gap: 30px;   /* space between links */
+}
+
+/* Links */
+.navitem {
+  color: #444;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.2s ease;
+}
+
+.navitem:hover {
+  color: #4a63ff;
+}
+
+
+#main_title {
+  color: #2d2d2d;
+  font-size: 25px;
+  font-weight: 600;
+}
+
+.navitem {
+  color: #444;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.navitem:hover {
+  color: #007bff;
+  text-decoration: none;
+}
+
+/* ================= HEADINGS & TEXT ================= */
+
+#heading0 {
+  margin-top: 20px;
+}
+
+#heading1 {
+  font-size: 42px;
+  color: #37b480;
+}
+#heading3{
+  margin-top: 10px;
+}
+
+#heading4
+{
+ color: #c61b51; 
+}
+
+.intro-para {
+  color: #555;
+}
+
+/* ================= BUTTONS ================= */
+
+#contact,
+#hire {
+  margin-top: 20px;
+  background-color: rgba(155, 211, 151, 0.977);
+  padding: 10px;
+  border-radius: 8px;
+  width: fit-content;
+  font-size: 15px;
+  color: black;
+}
+
+#hire {
+  margin-left: 20px;
+}
+
+#contact:hover,
+#hire:hover {
+  background-color: rgb(12, 162, 177);
+  color: white;
+  cursor: pointer;
+}
+
+
+.descciption
+{
+  color: #89fb6ad3;
+  font-size: 28px;
+  font-weight: 600;
+}
+/* =================
+ CONTENT SECTION ================= */
+
+ .skills-section {
+  margin-top: 80px;
+  padding-bottom: 100px;
+}
+
+.information {
+  color: #333;
+}
+
+.intro-para {
+  color: #555;
+}
+
+.skill-card p {
+  color: #555;
+  opacity: 1;
+}
+
+/* Decorative divider (About / Projects) */
+.information::after {
+  content: "";
+  display: block;
+  width: 120px;
+  height: 3px;
+  background: linear-gradient(90deg, #00e5ff, rgb(250, 125, 0));
+  margin-top: 35px;
+  border-radius: 5px;
+}
+
+/* ================= PROFILE IMAGE (HOME) ================= */
+
+.pfpsection {
+  display: flex;
+  justify-content: flex-end;
+}
+
+#pfp {
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+}
+
+/* ================= SKILLS / PROJECT CARDS ================= */
+
+.skills-container {
+    margin-left: 120px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.skill-card {
+  width: 260px;
+  padding: 24px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+  transition: 0.3s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+}
+
+
+.skill-card h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+  color: #00e5ff;
+}
+
+
+/* ================= PROJECTS PAGE OVERRIDES ================= */
+
+/*
+  Projects page is SINGLE-COLUMN content.
+  We neutralize main's flex behavior here.
+*/
+
+main > .information {
+  width: 100%;
+}
+
+main {
+  align-items: flex-start;
+}
+
+/* Center projects content */
+main .information {
+  margin: 0 auto;
+  padding-top: 40px;
+}
+
+/* Projects intro spacing */
+main .information .intro-para {
+  margin-bottom: 40px;
+}
+
+/* Projects grid alignment */
+main .skills-container {
+  justify-content: flex-start;
+  max-width: 900px;
+}
+
+/* Larger cards for projects */
+main .skill-card {
+  width: 260px;
+  padding: 22px;
+  text-align: left;
+}
+
+main .skill-card p {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+main .skill-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 768px) {
+
+  main {
+    flex-direction: column;
+    padding: 20px;
+    text-align: center;
+  }
+
+  #navbar {
+    margin-right: 0;
+    flex-wrap: wrap;
+  }
+
+  .information {
+    padding: 0 25px;
+  }
+
+  .intro-para {
+    max-width: 100%;
+  }
+
+  #heading1 {
+    font-size: 38px;
+  }
+
+  #pfp {
+    width: 250px;
+    height: 250px;
+    margin-top: 30px;
+  }
+
+  .skills-container {
+    justify-content: center;
+  }
+
+  .skill-card {
+    width: 90%;
+  }
+}

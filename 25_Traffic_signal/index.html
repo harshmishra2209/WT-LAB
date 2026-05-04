@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Traffic Signal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: black;
+    }
+
+    .signal {
+      background: #333;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .light {
+      width: 70px;
+      height: 70px;
+      margin: 10px;
+      border-radius: 50%;
+      background: gray;
+    }
+
+    /* Colors with glow */
+    .red { background: red; box-shadow: 0 0 20px red; }
+    .yellow { background: yellow; box-shadow: 0 0 20px yellow; }
+    .green { background: lime; box-shadow: 0 0 20px lime; }
+  </style>
+</head>
+
+<body>
+
+<div class="signal">
+  <div id="r" class="light"></div>
+  <div id="y" class="light"></div>
+  <div id="g" class="light"></div>
+</div>
+
+<script>
+let i = 0;
+
+function change() {
+  // turn all OFF
+  r.className = "light";
+  y.className = "light";
+  g.className = "light";
+
+  // turn ON with color
+  if (i == 0) r.className = "light red";
+  else if (i == 1) y.className = "light yellow";
+  else g.className = "light green";
+
+  i = (i + 1) % 3;
+}
+
+setInterval(change, 2000);
+</script>
+
+</body>
+</html>
